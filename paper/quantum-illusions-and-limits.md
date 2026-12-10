@@ -551,6 +551,7 @@ a resource for quantum computation*, New J. Phys. 14 (2012).
 [7] See e.g. the MPS-simulation literature on Shor states (2010–2024).
 [8] R. Gallant, R. Lambert, S. Vanstone, *Faster point multiplication on
 elliptic curves with efficient endomorphisms*, CRYPTO 2001.
-[9] Cycle-friendly prime pairs (Pasta): ePrint 2019/**
+[9] D. Hopwood, *Pasta curves: 2-adic and 3-adic cycle-friendly primes*
+(Pallas/Vesta), Zcash improvement proposal; ePrint 2020/1244.
 [10] J. H. Cheon, *Discrete logarithm problems with auxiliary inputs*,
 J. Cryptology 23 (2010).

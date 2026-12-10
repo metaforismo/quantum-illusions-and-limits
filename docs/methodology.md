@@ -46,7 +46,8 @@ is T4/T5.
   statistics and FFT energies, with tolerances stated in the tests.
 * The twin curves used throughout: `y² = x³ + 7` over `F_p` for
   `p ∈ {43, 97, 349, 907, 12409}` (group orders `n = 31, 79, 313, 967,
-  12613`, all prime), the anomalous twin `p = n = 547`, and real `secp256k1`
+  12613`, all prime), the anomalous twin `p = n = 547`, the Mersenne twin
+  `y² = x³ + 11` over `F_109` (`n = 127`), and real `secp256k1`
   (`p = 2²⁵⁶ − 2³² − 977`, `n` the standard prime order).
 * Tests must pass twice in a row with byte-identical output.
 
