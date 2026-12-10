@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+python/.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Lean
+lean/.lake/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Build artifacts
+paper/build/
+*.aux
+*.log
+*.out

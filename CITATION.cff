@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this audit, its formalization, or its verification suite, please cite it as below."
+title: "Quantum Illusions and Limits: an audit and Lean formalization of claimed classical shortcuts to Shor on secp256k1"
+authors:
+  - family-names: Giannicola
+    given-names: Francesco
+version: 0.1.0
+date-released: "2026-12-10"
+url: "https://github.com/metaforismo/quantum-illusions-and-limits"
+repository-code: "https://github.com/metaforismo/quantum-illusions-and-limits"
+license: MIT
+keywords:
+  - secp256k1
+  - elliptic curve discrete logarithm
+  - Shor
+  - formal verification
+  - Lean 4
+  - Kummer surface
+  - Gowers norms
