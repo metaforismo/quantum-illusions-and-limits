@@ -58,11 +58,11 @@ Everything is deterministic; the only external dependency is numpy (WHT/FFT).
 
 from __future__ import annotations
 
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import List, Optional, Tuple
 
 import numpy as np
 
-from .ec import Curve, Point, curve_order_naive
+from .ec import Curve, Point
 from .fp import inv_mod, legendre
 
 __all__ = [

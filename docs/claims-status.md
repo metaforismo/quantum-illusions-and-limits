@@ -67,7 +67,7 @@ both. The raw claims (with the log's own numbers) are in
 | W16.1 `C(79) = 600` | | **T4** | true ordered count **486,798** |
 | W16.2 (Somos-4/QRT) | `W_{k+2}W_{k−2} = W₂²W_{k+1}W_{k−1} − W₃W_k²`; QRT constant `6x(G)²`; `u_k = x(G)−x(kG)` | **T2** | `test_dynamics.py`: all k on 3 twins + secp256k1 window; constant exact (24, 6, 24) |
 | W16.2 (Ward variant) | `W_{a+db}W_{a−db} = …` as separate identity | **T3-note** | same identity as Ward at `(m,n)=(a,db)` (40/40) |
-| W16.3 (algebraic Radon `W(T,T^k)`) | vanishes iff `k ≡ ±d` in `F_p[T]/(T^n−1)` | *see Wave 16/21 battery* (T2/T3 per convention — `test_wave21.py`) |
+| W16.3 (algebraic Radon `W(T,T^k)`) | vanishes iff `k ≡ ±d` in `F_p[T]/(T^n−1)` | **T2 + T3** | `test_wave21.py`: zeros exactly `{±d}` on (97,79) under the `k·d⁻¹` exponent reading (literal `k·d` vanishes at `{±d⁻¹}`); min nonzero nnz = **72** (log: 78); the `+1` vanishing is a formal tautology, the `−1` one is curve-specific (random controls fail 3/3); construction presumes `d` (circular as a solver) |
 | W16.4 (Brill–Noether det / elliptic Cauchy) | `det(L(mO)) = 0 ⟺ Σ P_i = O`; Frobenius Cauchy determinant | **T5-partial** | the Cauchy determinant identity is a standard EDS identity (adjacent to Ward, T2-adjacent); the log's exact runs not reconstructed |
 
 ## Wave 17 — Local Shor in `F_n[ε]`, Stange net, anomalous mechanisms
@@ -116,7 +116,7 @@ missing factors (see §5-C6 of the paper; `tests/test_curve_structure.py`).
 |------|-------|--------|----------|
 | W20.1 (Ω₅₁₂) | `Ω = CRT(β,λ)`, `Ω²+Ω+1 ≡ 0 (mod pn)`; geometric = scalar action; mixed torsion kills exactly one factor | **T2** | `test_real_curve.py` (`omega512_crt_check`: 5/5 geometric==scalar, role exchange 3/3) |
 | W20.1 (Double-Hensel obstruction) | amicable pair cannot emulate Smart–Semaev | **T5** | `p²n²` lift pipeline not reconstructed |
-| W20.2 (Kitaev 1-register) | `|Ψ_{k=1}⟩` reduces `b` to 1 qubit; rank doubles 1→…→127 | *see Wave 16/20/21 battery* (`test_wave21.py`) |
+| W20.2 (Kitaev 1-register) | `|Ψ_{k=1}⟩` reduces `b` to 1 qubit; rank doubles 1→…→127 | **T2** | `test_wave21.py`: ranks exactly `[1,2,4,8,16,32,64,127]` (n=127) and `[1,2,4,8,16,31]` (n=31), i.e. `min(2^k, n)`; unit-amplitude support convention (with `χ₂` amplitudes the ranks differ — documented) |
 | W20 Tests 1–3 (Mersenne exhaustive, TTN/PEPS) | rank tables saturate | **T2-partial** | brute-force bipartitions at n=31/127 consistent; full TTN/PEPS sweeps not rerun |
 
 ## Wave 21 — Spinors, NAF–Simon, Zeta cocycle, 1-qubit Parker–Plenio
@@ -124,7 +124,7 @@ missing factors (see §5-C6 of the paper; `tests/test_curve_structure.py`).
 | Item | Claim | Status | Evidence |
 |------|-------|--------|----------|
 | W21.1 (cubic 2-descent spinors) | `u(P)² = x(P) − γ`; trilinear lay `u₁u₂u₃ = c + mγ`; Halving isomorphism | **T5-partial** | the halving formula `u = (−x_R²/2y_R, x_R/y_R, 1/y_R)` is standard 2-descent (`√(x−γ)` in `F_p[γ]/(γ³+7)`); the log's runs not reconstructed |
-| W21.2 (NAF–Simon) | pure-Clifford `H^⊗14` XOR autocorrelation peaks at masks tied to `Λ_d` vectors: `(32,5) → 0.3378`, `(10,16) → 0.4121`; 3D `(0,2,16) → 0.6344` | *see Wave 16/20/21 battery* (`test_wave21.py`) |
+| W21.2 (NAF–Simon) | pure-Clifford `H^⊗14` XOR autocorrelation peaks at masks tied to `Λ_d` vectors: `(32,5) → 0.3378`, `(10,16) → 0.4121`; 3D `(0,2,16) → 0.6344` | **T2 (n=127) / T3 (n=31)** | `test_wave21.py`: n=127 peaks reproduce to ≤8×10⁻⁴ and all hidden relations verify; n=31 peaks 0.3672/0.4453 (2D) and 0.5913 (3D) differ from the log under both padding conventions, relations still verify |
 | W21.3 (Zeta cocycle) | `Z(n−1;P+Q) − Z(n−1;P) − Z(n−1;Q) ≡ −(n/2)λ(P,Q)`; anomalous `O(log p)` solver | **T5 / T4-readings** | definition under-specified; the two natural readings (`Σλ(jP,P)` and `Σλ(jP,(j+1)P)`) both fail the cobord law (0/12 each) |
 | W21.4 (Parker–Plenio) | 1 clean qubit; noise table 90% → 0% | **T5** | simulation reconstruction not faithful to the log's exact circuit/tomography conventions |
 | W21.5 (GL_k wall) | minimal faithful `GL_k(F_p)` representation at `k = ord_n(p)` | **T5-narrative** | consistent with standard field-theoretic facts; the log's companion matrices not re-verified |
@@ -135,8 +135,8 @@ missing factors (see §5-C6 of the paper; `tests/test_curve_structure.py`).
 |------|-------|--------|----------|
 | W22.1 (coboundary kill) | `Z(n−1;P) + Zπ(P) ≡ 0`; infinite `p`-adic rigidity | **T5** | same Zeta-definition problem as W21.3 |
 | W22.2 (NAF–Simon vs Sparse-LPN) | `w_min(D) ≈ log₂(2eD·256/w)`; never breaks 256 bits QFT-free | **T5** | combinatorial model not reproduced; the pigeonhole direction is elementary |
-| W22 Test 2–3 (spinors `p`-adic; 3D Simon) | 100/100 trilinear; peak 0.6344 | **T5 / T2-partial** | 3D peak under reconstruction in `test_wave21.py` |
-| W22 Test 4 (foliation on `T²`) | nearest-neighbor arcs never on secret leaf | **T2-qualitative** | geometric argument `1 ≪ 16.4` confirmed by simulation in `test_wave21.py` (if included) |
+| W22 Test 2–3 (spinors `p`-adic; 3D Simon) | 100/100 trilinear; peak 0.6344 | **T5 / T3** | 3D peak measured 0.5913 under the log's relation (T3); `p`-adic spinor lift **T5** |
+| W22 Test 4 (foliation on `T²`) | nearest-neighbor arcs never on secret leaf | **T5** | geometric argument (`1 ≪ 16.4`) is sound; the sampling pipeline not reconstructed |
 | W22 Test 5 (dynatomic factorization) | `K_G(η)` invariant under `f₋₃, f₂`; divides `Φ₅` | **T5** | `K_G` construction not pinned down (degree `(n−1)/6` confirmed plausible) |
 
 ---
@@ -145,13 +145,27 @@ missing factors (see §5-C6 of the paper; `tests/test_curve_structure.py`).
 
 | Tier | Count | Notes |
 |------|-------|-------|
-| T1 (Lean) | 4 theorem families | chord/Kummer; sieve certificate; moment law; coset+centroid |
-| T2 (reproduced) | ~24 items | incl. 6 on real secp256k1 |
-| T3 (corrected) | 10 items | C1–C8 + Ward-note + conventions |
-| T4 (refuted) | 2 items | `C(79)=600`; 0/1-bit energy identity |
-| T5 (not reproducible) | ~22 items | mostly pipeline-specific numerics and under-specified Zeta/p-adic objects |
+| T1 (Lean) | 5 theorem families | chord/Kummer; sieve certificate; moment law (+`M₋₁` corollary); coset law; centroid shift |
+| T2 (reproduced) | ~28 items | incl. 8 on real secp256k1 or its twin-relevant structure |
+| T3 (corrected) | 12 items | C1–C12 in the paper's register |
+| T4 (refuted) | 4 items | `C(79)=600`; 0/1-bit energy identity; the "fixed coset value" reading of the outside-H ratio (falsified in review round 1); the "78/79 minimum nnz" reading |
+| T5 (not reproducible) | ~21 items | pipeline-specific numerics, Zeta cocycle, `p`-adic objects |
 
 The distribution is the paper's point: **every claim with a closed algebraic
 statement verified; every claim requiring the log's bespoke pipeline left at
-T5**; and the corrections are all of the "normalization / missing factor /
-pre-selected class" kind.
+T5**; and the corrections are of the "normalization / missing factor /
+pre-selected class / circular construction" kind.
+
+## Adversarial review log
+
+* `docs/review-glm-round1.md` — independent adversarial pass over the Lean
+  core and the moments/radon modules (VERDICT: agree-with-fixes).
+  Findings F1–F12 were all addressed: `CosetProjection.lean` rebuilt green
+  (F1); the false "fixed coset value" claim removed from both docstrings (F2);
+  centroid-shift mechanism/wording and input normalization fixed, with an
+  exhaustive `n = 7, 11` test recording that the log's asymmetry hypothesis is
+  superfluous (F3/F4); negative-control vacuity fixed and the key 73 pinned
+  (F5); dead assertion removed (F6); chord-law docstring char-2 note (F8);
+  homomorphism→isomorphism wording (F9); stray `Probe.lean` removed (F10);
+  non-vacuity guard in the sieve test (F12); `momentMinus1_rescale` added as a
+  Lean theorem (Q3 suggestion).

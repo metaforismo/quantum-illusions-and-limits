@@ -31,18 +31,19 @@ definitionally the composite coercion `(↑k : (ZMod n)ˣ) : ZMod n`.
 
 ## The honest caveat (why this is not an attack)
 
-`cosetSum_rescale` holds *only* for `k ∈ H`.  For a unit `k' ∉ H` the ratio
-`cosetSum H χ k' / cosetSum H χ 1` is a *fixed coset value* — the image of `k'`
-in the quotient `(ZMod n)ˣ ⧸ H` — and is **not** `k'` itself.  This is verified
-numerically in `python/qil/moments.py` (`verify_coset_projection`), which also
-checks that the mismatch holds for essentially every candidate outside `H`
-(`width_ratio_not_d_outside_H_strict`).  As a consequence the coset projection
-does not let one read off a generic key: only keys lying in a chosen subgroup
-`H` admit the rescaling.  For secp256k1 the largest smooth subgroup considered
-by the log has order `2^6 · 3 · 149 · 631 ≈ 1.8 × 10^7`, i.e. a proportion
-`≈ 1.8 × 10^7 / (n - 1)` of `(ZMod n)ˣ`; a generic key lands there with
-exponentially small probability.  The law is a genuine equivalence but an empty
-attack surface.
+`cosetSum_rescale` holds *only* for `k ∈ H`.  For a unit `k' ∉ H` **no
+rescaling identity holds**: generically `cosetSum H χ k' ≠ k' · cosetSum H χ 1`,
+and the ratio does **not** depend only on the coset of `k'` — it varies across a
+coset and depends on `χ` (falsified explicitly in adversarial review round 1:
+for `n = 313`, `|H| = 4`, the four members of one coset give ratios
+`{45, 127, 186, 268}`).  This is verified numerically in `python/qil/moments.py`
+(`verify_coset_projection`, key `outside_H_mismatch_strict`).  As a consequence
+the coset projection does not let one read off a generic key: only keys lying in
+a chosen subgroup `H` admit the rescaling.  For secp256k1 the largest smooth
+subgroup considered by the log has order `2^6 · 3 · 149 · 631 ≈ 1.8 × 10^7`,
+i.e. a proportion `≈ 1.8 × 10^7 / (n - 1)` of `(ZMod n)ˣ`; a generic key lands
+there with exponentially small probability.  The law is a genuine equivalence
+but an empty attack surface.
 
 ## The centroid shift
 
@@ -85,8 +86,9 @@ For a prime `n`, a subgroup `H ≤ (ZMod n)ˣ`, an observable `χ`, and every un
 
 `cosetSum H χ k = k · cosetSum H χ 1`.
 
-The hypothesis `k ∈ H` is essential: for `k ∉ H` the ratio is a fixed coset
-value of `k` in `(ZMod n)ˣ ⧸ H`, not `k` (see the module docstring). -/
+The hypothesis `k ∈ H` is essential: for `k ∉ H` no rescaling identity holds
+(generically the ratio differs from `k`, and it is not a function of the coset
+of `k` alone — see the module docstring). -/
 theorem cosetSum_rescale (H : Subgroup (ZMod n)ˣ) (χ : ZMod n → ZMod n)
     (k : H) :
     cosetSum H χ ((k : (ZMod n)ˣ) : ZMod n) =

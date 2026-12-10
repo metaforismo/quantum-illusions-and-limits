@@ -1,8 +1,11 @@
 """Moment-sum laws for the Shor scalar-sieve family (Waves 16-18 of the log).
 
 The audit confirms that a whole family of "recover d from a sum over all
-scalars" identities are exact and elementary, and that they all share one
-mechanism: rescaling the summation index k -> k*d^{-1} (mod n).
+scalars" identities are exact and elementary, and that they share a single
+*genre* of proof: an exact bijection of the summation index.  Two mechanisms
+occur - **dilation** `k -> k*d` (the moment laws `M_j` and the coset law
+`S_H`) and **translation** `k -> k - d` (the centroid-shift identity, where
+the unknown barycenter cancels between two translated sums).
 
 Concretely, for a group E(F_p) = <G> of prime order n, any observable
 phi : {1, ..., n-1} -> Z (values read mod n) and j >= 0:
@@ -13,19 +16,21 @@ and for j = -1 the same bijection gives the *linear* law
 
     M_{-1}(phi; dG) = sum k^{-1} phi(k*d mod n)  ==  d * M_{-1}(phi; G),
 
-which makes P -> M_{-1}(phi; P) a group homomorphism into (Z/n, +) whenever
-M_{-1}(phi; G) != 0.  All of these cost Omega(n) oracle evaluations to
-evaluate - the wall that no algebraic manipulation in the log ever removes.
+which makes P -> M_{-1}(phi; P) a homomorphism into (Z/n, +), and an
+*isomorphism onto* (Z/n, +) exactly when M_{-1}(phi; G) != 0.  All of these
+cost Omega(n) oracle evaluations to evaluate - the wall that no algebraic
+manipulation in the log ever removes.
 
-The centroid-shift identity of Wave 18 is the same mechanism written with
-indicator functions of an asymmetric subset F of the group:
+The coset law `S_H(phi; dG) = d * S_H(phi; G)` holds whenever d lies in the
+subgroup H (see `verify_coset_projection` for the exact failure side: for
+k outside H, generically S_H(phi; k) != k * S_H(phi; 1), and the ratio does
+NOT depend only on the coset of k - it varies across a coset and depends on
+phi; falsified explicitly in adversarial review round 1).
 
-    d = |F|^{-1} * sum_{k=1}^{n-1} k * (I_F(kG) - I_F(Q + kG))  (mod n)
-
-(the unknown barycenter sum_{kG in F} k cancels between the two terms).
-
-Everything in this module is exact integer arithmetic mod n; no floating
-point anywhere.
+Convention note: the Lean formalization (`lean/QuantumIllusions/Moments.lean`)
+sums over all of `ZMod n` (the `k = 0` term vanishes for `j >= 1`); this Python
+reference sums over `k in [1, n)`.  Both satisfy the same laws, and `d = 0` is
+never a legitimate key.
 """
 
 from __future__ import annotations
@@ -153,16 +158,21 @@ def peak_smooth_order(n_minus_1: int, smooth_bound: int) -> int:
 def centroid_shift(n: int, d: int, F: Sequence[int]) -> int:
     """The Wave-18 centroid-shift formula; returns recovered d (mod n).
 
-    F: scalar indices of an asymmetric subset (no k and n-k both in F).
+    Mechanism: index *translation* k -> k - d.  Entries of ``F`` are reduced
+    modulo ``n``; the identity holds for every nonempty ``F`` with ``|F|``
+    invertible mod ``n`` (the audit's exhaustive brute force over n = 7, 11 in
+    docs/review-glm-round1.md shows this, including symmetric ``F`` and
+    ``0 in F``).  The log works in the smaller "asymmetric subset" regime (no
+    ``k`` and ``n-k`` both in ``F``); that is a standing hypothesis of the
+    log, not a mathematical requirement, and is not enforced here.
     """
-    Fset = set(F)
+    Fset = {k % n for k in F}
     m = len(Fset)
-    assert all((n - k % n) % n not in Fset for k in Fset), "F must be asymmetric"
-    assert m % n != 0
-    s1 = sum(k for k in Fset)
+    assert m > 0 and m % n != 0, "F must be nonempty, with |F| invertible mod n"
+    s1 = sum(Fset)
     s2 = 0
     for k in range(1, n):
-        if (k + d) % n in Fset and (k + d) % n != 0:
+        if (k + d) % n in Fset:
             s2 += k
     return (s1 - s2) * inv_mod(m, n) % n
 
@@ -204,8 +214,11 @@ def verify_coset_projection(
 ) -> Dict[str, bool]:
     """Check S_H(phi; dG) == d * S_H(phi; G) for d inside the order-m subgroup.
 
-    Also checks the failure side: for a d' outside H the ratio is a fixed
-    coset value, not d'.
+    Also checks the failure side: for keys k outside H the law generically
+    fails (S_H(phi; k) != k * S_H(phi; 1)).  The outside-H ratio is not a
+    function of the coset of k alone - it varies across a coset and depends on
+    phi (falsified in adversarial review round 1: n = 313, |H| = 4, one coset
+    gives ratios {45, 127, 186, 268}).
     """
     import random
 
@@ -216,19 +229,21 @@ def verify_coset_projection(
     H = subgroup_of_order(n, m)
     Hset = set(H)
     d_in = H[len(H) // 2]
-    lhs = coset_sum(n, phi, H, d_in)
-    rhs = d_in * coset_sum(n, phi, H, 1) % n
-    out = {"S_H(Q) = d*S_H(G) for d in H": lhs == rhs}
-    # d' outside H: the ratio S_H(phi; d'G) / S_H(phi; G) is generally not d'
-    # (it equals d' only for rare coincidences, ~1/n per candidate).  The
-    # robust check is existence of a counterexample among several candidates.
     base = coset_sum(n, phi, H, 1)
+    out = {
+        "S_H(Q) = d*S_H(G) for d in H": coset_sum(n, phi, H, d_in) == d_in * base % n
+    }
+    # Negative side: candidates outside H; include the audit's key 73 for
+    # n = 313, pinning the log's exact "for d = 73 it fails" claim.
     candidates = [x for x in range(2, n) if x not in Hset][:25]
+    if n == 313 and 73 not in Hset:
+        candidates.append(73)
+    assert candidates, "negative-control candidate list must be nonempty"
     mismatches = sum(
         1 for x in candidates if coset_sum(n, phi, H, x) != x * base % n
     )
-    out["width_ratio_not_d_outside_H"] = mismatches > 0
-    out["width_ratio_not_d_outside_H_strict"] = mismatches >= len(candidates) - 2
+    out["outside_H_mismatch_exists"] = mismatches > 0
+    out["outside_H_mismatch_strict"] = mismatches >= len(candidates) - 2
     return out
 
 

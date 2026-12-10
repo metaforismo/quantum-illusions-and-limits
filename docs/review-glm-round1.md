@@ -157,15 +157,21 @@ my listed scope, flagged below for completeness).
   future readers (and the relation it names is not a law of the algebra).
 - **Fix:** delete the line (the comment does not excuse it).
 
-### F7 [MINOR] — README/CHANGELOG/methodology reference missing deliverables
-- **Where:** `README.md:15,29,64-66,91`, `docs/methodology.md:14`, CHANGELOG
-  `[paper/]`.
-- **Evidence:** `docs/claims-status.md` does not exist; `paper/` is empty.
-  T3/T4/T5 tiers currently have no recorded artifact even though the tier
-  table points to the file. (Files may be in flight from the other agent —
-  recorded as of this review.)
-- **Fix:** land the status table and paper, or annotate README with
-  "in preparation".
+### F7 [MINOR] — Repo self-description outpaces the buildable artifact
+- **Where:** `README.md:64-66`, `docs/methodology.md:20-21`, and — as of the
+  end of this review — `docs/claims-status.md` (landed by the concurrent
+  agent at 01:54) and `paper/quantum-illusions-and-limits.md` (01:52):
+  claims-status.md's summary counts T1 as "4 theorem families … moment law;
+  **coset+centroid**".
+- **Evidence:** the tier definition (methodology.md:20-21) requires
+  "`lake build` passes, no `sorry`" — `lake build` **fails** on exactly the
+  coset+centroid file (F1), so the T1 count is currently wrong in the same
+  way in README *and* the newly-landed status table and paper. (When my
+  review started, `docs/claims-status.md` and the paper did not exist at all;
+  they were being written concurrently.)
+- **Fix:** make `lake build` green (preferred, F1) or downgrade
+  `CosetProjection`'s entries to "T1 (pending build fix)" in README,
+  claims-status.md, and the paper, in the same edit.
 
 ### F8 [NIT] — `ChordLaw.lean` docstring is *weaker* than the proven statement
 - **Where:** `ChordLaw.lean:11` ("characteristic ≠ 2"),
@@ -342,7 +348,9 @@ already advertises as proved.
   evidence), and validate/reduce the input domain of `centroid_shift`.
 - F5: assert `candidates` non-empty; pin the log's d = 73 negative case.
 - F6: remove the dead `assert … or True` line.
-- F7: land `docs/claims-status.md` and the paper, or mark them in-progress.
+- F7: sync the T1 tier counts in README / `docs/claims-status.md` / paper with
+  what actually builds (either fix F1 or downgrade coset+centroid to pending
+  in the three documents, consistently).
 - F8/F9: char-2 docstring precision; homomorphism→isomorphism wording.
 - F10: remove the stray `Probe.lean`.
 - F12: assert non-vacuity of discordant pairs in the sieve-soundness test.

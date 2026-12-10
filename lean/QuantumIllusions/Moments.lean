@@ -64,4 +64,36 @@ theorem moment_rescale (j : ℕ) (d : ZMod n) (hd : d ≠ 0)
     _ = (d ^ j)⁻¹ * (d ^ j * moment j χ d) := by ring
     _ = (d ^ j)⁻¹ * moment j χ 1 := by rw [hmain]
 
+/-- The `M₋₁` moment: `M₋₁(χ; d) = Σ_k k⁻¹ · χ (k · d)`. -/
+noncomputable def momentMinus1 (χ : ZMod n → ZMod n) (d : ZMod n) : ZMod n :=
+  ∑ k : ZMod n, k⁻¹ * χ (k * d)
+
+/-- **The `M₋₁` rescaling law** (the `j = -1` companion of `moment_rescale`,
+obtained from its `j = 0` case applied to the observable `k ↦ k⁻¹ · χ k`):
+
+`M₋₁(χ; d) = d · M₋₁(χ; 1)`.
+
+This is the exact content of the log's "Maschke `M₋₁` isomorphism" (Wave 18);
+as with all moment laws, evaluating it costs `n` oracle calls. -/
+theorem momentMinus1_rescale (χ : ZMod n → ZMod n) (d : ZMod n) (hd : d ≠ 0) :
+    momentMinus1 χ d = d * momentMinus1 χ 1 := by
+  have h := moment_rescale (n := n) 0 d hd (fun k => k⁻¹ * χ k)
+  simp only [moment, pow_zero, inv_one, one_mul, mul_one] at h
+  have hstep : ∀ k : ZMod n, d * ((k * d)⁻¹ * χ (k * d)) = k⁻¹ * χ (k * d) := by
+    intro k
+    calc d * ((k * d)⁻¹ * χ (k * d))
+        = d * ((d⁻¹ * k⁻¹) * χ (k * d)) := by rw [mul_inv_rev]
+      _ = (d * (d⁻¹ * k⁻¹)) * χ (k * d) := by rw [← mul_assoc]
+      _ = ((d * d⁻¹) * k⁻¹) * χ (k * d) := by rw [← mul_assoc]
+      _ = (1 * k⁻¹) * χ (k * d) := by rw [mul_inv_cancel₀ hd]
+      _ = k⁻¹ * χ (k * d) := by rw [one_mul]
+  calc momentMinus1 χ d
+      = ∑ k : ZMod n, k⁻¹ * χ (k * d) := rfl
+    _ = d * ∑ k : ZMod n, (k * d)⁻¹ * χ (k * d) := by
+        rw [Finset.mul_sum]
+        exact sum_congr rfl fun k _ => (hstep k).symm
+    _ = d * momentMinus1 χ 1 := by
+        rw [h]
+        simp [momentMinus1]
+
 end QuantumIllusions

@@ -91,14 +91,19 @@ def test_sieve_never_excludes_true_key_and_contains_it():
             queries = radon._draw_queries(n, m, rng)
             bits = [s(a, b) for a, b in queries]
             # every discordant pair certifies a slope different from d
+            discordant = 0
             for i in range(m):
                 for j in range(i + 1, m):
                     ai, bi = queries[i]
                     aj, bj = queries[j]
                     if bi == bj or bits[i] == bits[j]:
                         continue
+                    discordant += 1
                     dij = (-(ai - aj) * pow((bi - bj) % n, -1, n)) % n
                     assert dij != d
+            # non-vacuity guard (added per adversarial review round 1, F12):
+            # the certificate loop above must actually see discordant pairs.
+            assert discordant > 0, f"no discordant pairs found for n={n}, m={m}"
 
             rng2 = np.random.default_rng(1000 + m)
             survivors, excluded = radon.sieve_survivors(c, d, m, rng2)

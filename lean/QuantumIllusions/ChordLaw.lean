@@ -8,9 +8,8 @@ import Mathlib
 # The chord law on `y² = x³ + b` and the linearization of Shor's numerator
 
 This file formalizes the algebraic core of "Wave 12" of the source research
-log: on a short-Weierstrass curve `y² = x³ + b` (characteristic ≠ 2), the
-`x`-coordinate of the group sum of two points is, in the Kummer quotient
-coordinates
+log: on a short-Weierstrass curve `y² = x³ + b`, the `x`-coordinate of the
+group sum of two points is, in the Kummer quotient coordinates
 
 * `t = x₁ / x₂`
 * `u = x₂³`
@@ -44,9 +43,12 @@ equal `(t² + t - 2s) x₂³`:
 
 `(y₁ - y₂)² - (x₁ - x₂)² (x₁ + x₂) = (t² + t - 2s) x₂³`.
 
-This is a pure polynomial identity, valid in every characteristic different
-from 2 (in fact in every commutative ring, the field assumption only serves
-the corollaries below). -/
+This is a pure polynomial identity, valid over every commutative ring (all
+characteristics; the proof is a formal integer-polynomial combination of the
+three hypotheses).  The `[Field K]` variable serves the division-form
+corollaries below; the *elliptic-curve group-law* reading of the formulas
+additionally needs characteristic ≠ 2, 3, which is not used at this algebraic
+level. -/
 theorem chord_law_polynomial (b x₁ x₂ y₁ y₂ t s : K)
     (h₁ : y₁ ^ 2 = x₁ ^ 3 + b) (h₂ : y₂ ^ 2 = x₂ ^ 3 + b)
     (ht : x₁ = t * x₂) (hs : y₁ * y₂ = s * x₂ ^ 3 + b) :

@@ -19,7 +19,7 @@ algorithm. We (i) build a complete, number-faithful inventory of every claimed
 theorem and test; (ii) classify every claim under a fixed five-tier treatment
 (proved in Lean 4 / reproduced / corrected / refuted / not reproducible);
 (iii) formalize the exact algebraic core in Lean 4 with mathlib, with no
-`sorry`; and (iv) publish a deterministic verification suite (100+ seeded
+`sorry`; and (iv) publish a deterministic verification suite (131 seeded
 tests in pure Python, sympy, and numpy) reproducing the claims on secp256k1's
 CM twins and, where meaningful, on the real 256-bit curve.
 
@@ -67,7 +67,7 @@ what is true, what is imprecise, and what is false.
    rationality of `Kum(E×E)/μ₃` (Thm 3.1), the 1-bit sieve certificate
    soundness (Thm 3.2), the moment rescaling law and coset projection law
    (Thm 3.3) — all proved without `sorry`, pinned toolchain, mathlib.
-3. **Reproduction suite** (`python/`, 100+ tests): EDS/Somos-4/QRT/Ward
+3. **Reproduction suite** (`python/`, 131 tests): EDS/Somos-4/QRT/Ward
    identities; the Gowers `U³` ↔ magic `M₂` bridge with conventions pinned;
    Stickelberger's criterion including the exact twist split; the six sextic
    twist orders with corrected factorizations; the amicable pair and Ω₅₁₂ on
@@ -377,8 +377,49 @@ with midpoint entropies matching the log's numbers (n = 967: 4.2233/4.2427 vs
 and boring — rank `= min(2^{⌊m/2⌋}, ⌈n/2^{⌈m/2⌉}⌉)` — which is precisely the
 log's point: for `n ~ 2²⁵⁶` this is full volume-law growth.
 
-<!-- PENDING: DS-G results (NAF–Simon autocorrelation; Kitaev rank-doubling
-sequence 1→2→…→127; Radon-algebraic W(T,Tᵏ)) go here. -->
+### 3.8 The Wave 16/20/21 battery: NAF–Simon, the Kitaev register, and the algebraic Radon (T2/T3)
+
+Three further claims from Waves 16–21 were reconstructed and tested
+(`python/qil/wave21.py`, `python/tests/test_wave21.py`, 22 tests).
+
+**NAF–Simon (Waves 21–22).** For `n = 127` (`p = 109`, `b = 11`), `d = 53`,
+take the Boolean array `f(a,b) = χ₂(x((a+db)G))` over the `2⁷ × 2⁷` hypercube
+(zero-padding off the `[0,n)²` corner — the convention that reproduces the
+log's noise floor `1/√N ≈ 0.0079`), and the signed XOR autocorrelation `R`
+computed by fast Walsh–Hadamard transform. The four peak masks reported by the
+log reproduce to ≤ 8×10⁻⁴: `(32,5)`: 0.3374 (log 0.3378); `(8,33)`: 0.3335
+(0.3341); `(32,3)`: 0.3276 (0.3279); `(2,24)`: 0.2681 (0.2673); the hidden
+relations `a₀ + 53·b₀ ≡ 0 (mod 127)` verify for all four; the masks are the
+NAF forms of the short `Λ_d` vectors (all-ones mask: 0.9736 vs log 0.984).
+On `n = 31` the structure holds (relation `10 + 11·16 ≡ 0 (mod 31)`) but the
+peak *constants* do not reproduce under either padding convention (2D:
+0.3672/0.4453 vs log 0.4121; 3D GLV, λ = 5: 0.5913 vs log 0.6344, relation
+`2λ + 16·11 ≡ 0` verified, single-peak decode leaves `{±d}`). So `n = 127` is
+T2 and the `n = 31` rows are T3. As the log itself notes, the amplitude cost
+is governed by the NAF weight (`≈ m/3` bits of query) — no shortcut.
+
+**Kitaev 1-register rank doubling (Wave 20.2).** Exact (T2): with the
+unit-amplitude support convention, the bipartite rank between the `a`-register
+and the low `k` bits of `b` is `[1,2,4,8,16,32,64,127]` for `n = 127` and
+`[1,2,4,8,16,31]` for `n = 31`, i.e. `min(2^k, n)` — structurally exact.
+(Using `χ₂` amplitudes instead of unit support zeroes whole columns and
+changes the ranks; the log's numbers hold in the support convention.)
+
+**Algebraic Radon `W(T, Tᵏ)` (Wave 16.3).** Under substitution semantics for
+`Tᵏ` in `F_p[T]/(Tⁿ−1)`, the expression
+`W_k = 36·(A·A₂(T^{k·d⁻¹}) − A₂·A(T^{k·d⁻¹}))` with
+`A = Σ(x³+28)T^a`, `A₂ = Σx²T^a` vanishes **exactly** for `k ∈ {±d}` on the
+twin `(97,79)` — the log's claim, with two corrections (T3): the exponent must
+be read `k·d⁻¹` (the literal reading `k·d` vanishes at `{±d⁻¹}` instead), and
+the minimum nonzero coefficient count over the other slopes is **72**, not
+78/79 (histogram over the 78 slopes: 68 × nnz=78, 8 × nnz=72, 2 × nnz=0).
+A structural note found while testing: the vanishing at `k·d⁻¹ = +1` is a
+formal tautology (commutativity kills the expression for *any* coefficient
+vectors), while the vanishing at `k·d⁻¹ = −1` is curve-specific — random
+coefficient vectors do not vanish there (3/3 controls, both twins). And as a
+*solver* the construction bakes `d` into the exponent (with `s = k`, the
+vanishing set is `{±1}` and carries no key at all), so the "no-complex-numbers
+Shor" of Wave 16 is precise algebra around a circular test, not an algorithm.
 
 ---
 
@@ -437,6 +478,8 @@ genuinely pretty exact identities.
 | C8 | 20 | Interleaved-LSB MPS savings `(1−1/e)` as genuine | T3 | padding artifact; vanishes on `n = 2^m − 1` (the log corrects itself in Wave 20 — our tests confirm both sides) |
 | C9 | 21/22 | Zeta-cocycle cobord identities (`Z(n−1;P)`, `Zπ`) | **T5** | definition not pinned by the text; two natural readings (`Σ λ(jP,P)`, `Σ λ(jP,(j+1)P)`) both fail the stated cobord law (0/12 each) |
 | C10 | 14/15 | "Entropia–Deligne / Magic–Deligne theorems" | T5-narrative | the derivations are elementary *given* the `|A| ≤ 4√p/n` input; the input is Weil-II heuristics we could only spot-check on twins (`< 4`, verified) |
+| C11 | 16.3 | algebraic Radon `W(T,T^{k·d})`; "min nnz = 78/79" | T3 | exponent must be read `k·d⁻¹` (literal reading vanishes at `{±d⁻¹}`); min nonzero nnz = **72**; the construction presumes `d` (circular as a solver) |
+| C12 | 21-22 | n=31 NAF–Simon peaks `0.4121` (2D), `0.6344` (3D) | T3 | 0.3672/0.4453 (2D, two padding conventions), 0.5913 (3D); the n=127 table reproduces to ≤8×10⁻⁴ |
 
 Numerical highlights we *do* confirm exactly (T2), for balance: the
 `U³ ↔ M₂` bridge (machine precision), the Stickelberger aggregate split
@@ -478,7 +521,7 @@ Welch–Berlekamp; Coppersmith. The audit needs no further machinery.
 
 ## 8. Reproducibility appendix
 
-* **Commands.** `make test` (≈15 s, 100+ tests, Python 3.11+),
+* **Commands.** `make test` (≈10 s, 131 tests + 1 expected-xfail, Python 3.11+),
   `cd lean && lake exe cache get && lake build` (Lean 4.37.0-rc2 + mathlib).
 * **Seeds.** All sampling seeds are literals in the test files
   (`20261209`, `2024+M`, `7`, per-curve constants); tests are deterministic.

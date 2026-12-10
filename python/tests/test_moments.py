@@ -55,7 +55,6 @@ def test_moment_small_j_handwritten(p, n, d):
     lhsm = moment_minus1(n, phi, d)
     rhsm = d * moment_minus1(n, phi, 1) % n
     assert lhsm == rhsm
-    assert lhsm == (d * lhs1) % n or True  # not a claim; kept for debugging
 
 
 def test_element_of_order():
@@ -88,6 +87,22 @@ def test_centroid_shift_n313():
     F = list(range(1, 80))  # 1..79, asymmetric mod 313 (no k with 313-k <= 79)
     assert all((313 - k) % 313 not in set(F) for k in F)
     assert centroid_shift(313, d, F) == d
+
+
+def test_centroid_shift_exhaustive_small():
+    """Exhaustive audit of the centroid identity for all F, all d (n = 7, 11).
+
+    This pins the review finding that the log's "asymmetric subset"
+    hypothesis (and ``0 not in F``) is a convention, not a requirement: the
+    identity holds for every nonempty F.
+    """
+    for n in (7, 11):
+        for bits in range(1, 1 << n):
+            F = [k for k in range(n) if (bits >> k) & 1]
+            if len(F) % n == 0:  # |F| not invertible mod n (only F = all)
+                continue
+            for d in range(n):
+                assert centroid_shift(n, d, F) == d % n, (n, F, d)
 
 
 def test_centroid_shift_n967():
