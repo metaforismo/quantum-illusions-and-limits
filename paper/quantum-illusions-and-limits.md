@@ -413,13 +413,19 @@ twin `(97,79)` — the log's claim, with two corrections (T3): the exponent must
 be read `k·d⁻¹` (the literal reading `k·d` vanishes at `{±d⁻¹}` instead), and
 the minimum nonzero coefficient count over the other slopes is **72**, not
 78/79 (histogram over the 78 slopes: 68 × nnz=78, 8 × nnz=72, 2 × nnz=0).
-A structural note found while testing: the vanishing at `k·d⁻¹ = +1` is a
-formal tautology (commutativity kills the expression for *any* coefficient
-vectors), while the vanishing at `k·d⁻¹ = −1` is curve-specific — random
-coefficient vectors do not vanish there (3/3 controls, both twins). And as a
-*solver* the construction bakes `d` into the exponent (with `s = k`, the
-vanishing set is `{±1}` and carries no key at all), so the "no-complex-numbers
-Shor" of Wave 16 is precise algebra around a circular test, not an algorithm.
+A structural note found while testing (sharpened by an independent re-run of
+the worker that produced this battery): **both** vanishing points are forced
+by symmetries unrelated to the key. The `k·d⁻¹ = +1` vanishing is a formal
+tautology — commutativity kills the expression for *any* coefficient vectors.
+The `k·d⁻¹ = −1` vanishing is forced by the reflection symmetry
+`x(P) = x(−P)`, which makes the curve sequences **palindromic**
+(`A[i] = A[−i]`), and `Tᵀ¹` acts as the identity on palindromic vectors;
+verified both on curve data and on independent random palindromic vectors
+(3/3 each, both twins), and *absent* for generic non-palindromic vectors
+(3/3 controls). And as a *solver* the construction bakes `d` into the
+exponent (with `s = k`, the vanishing set is `{±1}` and carries no key at
+all). So the "no-complex-numbers Shor" of Wave 16 is precise algebra around a
+test whose vanishing set is fixed by symmetry — not an algorithm.
 
 ---
 

@@ -67,7 +67,7 @@ both. The raw claims (with the log's own numbers) are in
 | W16.1 `C(79) = 600` | | **T4** | true ordered count **486,798** |
 | W16.2 (Somos-4/QRT) | `W_{k+2}W_{k−2} = W₂²W_{k+1}W_{k−1} − W₃W_k²`; QRT constant `6x(G)²`; `u_k = x(G)−x(kG)` | **T2** | `test_dynamics.py`: all k on 3 twins + secp256k1 window; constant exact (24, 6, 24) |
 | W16.2 (Ward variant) | `W_{a+db}W_{a−db} = …` as separate identity | **T3-note** | same identity as Ward at `(m,n)=(a,db)` (40/40) |
-| W16.3 (algebraic Radon `W(T,T^k)`) | vanishes iff `k ≡ ±d` in `F_p[T]/(T^n−1)` | **T2 + T3** | `test_wave21.py`: zeros exactly `{±d}` on (97,79) under the `k·d⁻¹` exponent reading (literal `k·d` vanishes at `{±d⁻¹}`); min nonzero nnz = **72** (log: 78); the `+1` vanishing is a formal tautology, the `−1` one is curve-specific (random controls fail 3/3); construction presumes `d` (circular as a solver) |
+| W16.3 (algebraic Radon `W(T,T^k)`) | vanishes iff `k ≡ ±d` in `F_p[T]/(T^n−1)` | **T2 + T3** | `test_wave21.py`: zeros exactly `{±d}` on (97,79) under the `k·d⁻¹` exponent reading (literal `k·d` vanishes at `{±d⁻¹}`); min nonzero nnz = **72** (log: 78); both vanishings are structural (`+1`: universal commutativity tautology; `−1`: forced by the palindromic `x(P)=x(−P)` symmetry, confirmed with independent random palindromic vectors 3/3, absent for generic ones); construction presumes `d` (circular as a solver) |
 | W16.4 (Brill–Noether det / elliptic Cauchy) | `det(L(mO)) = 0 ⟺ Σ P_i = O`; Frobenius Cauchy determinant | **T5-partial** | the Cauchy determinant identity is a standard EDS identity (adjacent to Ward, T2-adjacent); the log's exact runs not reconstructed |
 
 ## Wave 17 — Local Shor in `F_n[ε]`, Stange net, anomalous mechanisms
@@ -169,3 +169,8 @@ pre-selected class / circular construction" kind.
   homomorphism→isomorphism wording (F9); stray `Probe.lean` removed (F10);
   non-vacuity guard in the sieve test (F12); `momentMinus1_rescale` added as a
   Lean theorem (Q3 suggestion).
+* DeepSeek worker re-verification (fresh seeds, scratch script, read-only):
+  confirmed the Radon-`W` zero pattern `{±1}`, the nnz histogram
+  (2 zeros, 8 × 72, 68 × 78), and supplied the mechanism sharpening that the
+  `−1` vanishing follows from the palindromic symmetry `x(P)=x(−P)` (folded
+  into the W16.3 row above).
