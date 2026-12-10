@@ -19,7 +19,7 @@ algorithm. We (i) build a complete, number-faithful inventory of every claimed
 theorem and test; (ii) classify every claim under a fixed five-tier treatment
 (proved in Lean 4 / reproduced / corrected / refuted / not reproducible);
 (iii) formalize the exact algebraic core in Lean 4 with mathlib, with no
-`sorry`; and (iv) publish a deterministic verification suite (131 seeded
+`sorry`; and (iv) publish a deterministic verification suite (134 seeded
 tests in pure Python, sympy, and numpy) reproducing the claims on secp256k1's
 CM twins and, where meaningful, on the real 256-bit curve.
 
@@ -67,7 +67,7 @@ what is true, what is imprecise, and what is false.
    rationality of `Kum(E×E)/μ₃` (Thm 3.1), the 1-bit sieve certificate
    soundness (Thm 3.2), the moment rescaling law and coset projection law
    (Thm 3.3) — all proved without `sorry`, pinned toolchain, mathlib.
-3. **Reproduction suite** (`python/`, 131 tests): EDS/Somos-4/QRT/Ward
+3. **Reproduction suite** (`python/`, 134 tests): EDS/Somos-4/QRT/Ward
    identities; the Gowers `U³` ↔ magic `M₂` bridge with conventions pinned;
    Stickelberger's criterion including the exact twist split; the six sextic
    twist orders with corrected factorizations; the amicable pair and Ω₅₁₂ on
