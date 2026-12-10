@@ -68,12 +68,13 @@ __all__ = [
 # (p, n); the generator is recovered as the smallest-x point of order n.
 TWIN_PAIRS: Tuple[Tuple[int, int], ...] = ((43, 31), (97, 79), (349, 313))
 
-# Additional twins used for the Schmidt-spectrum study (n = 127, 967, 12613).
-SCHMIDT_TWINS: Tuple[Tuple[int, int], ...] = (
-    (43, 31),
-    (127, 127),
-    (907, 967),
-    (12409, 12613),
+# Additional twins used for the Schmidt-spectrum study (n = 127, 967, 12613);
+# the n = 127 case uses the log's Mersenne curve (p = 109, b = 11).
+SCHMIDT_TWINS: Tuple[Tuple[int, int, int], ...] = (
+    (43, 31, 7),
+    (109, 127, 11),
+    (907, 967, 7),
+    (12409, 12613, 7),
 )
 
 
@@ -83,12 +84,15 @@ SCHMIDT_TWINS: Tuple[Tuple[int, int], ...] = (
 def build_twin(p: int, n: int, b: int = 7) -> Curve:
     """Return the twin ``y^2 = x^3 + b`` over F_p of prime order n.
 
-    The generator is the smallest-x affine point whose order divides n
-    (n is prime, so its order is exactly n).
+    The generator is the smallest-x affine point with ``[n] * G = O``, where
+    the check uses a *non-reducing* scalar multiplication: the ``mul`` method
+    of a curve with ``n`` set would reduce the scalar modulo ``n`` and make
+    the order check vacuous (adversarial review round 2, B-nit).
     """
+    raw = Curve(p, b)
     c = Curve(p, b, n=n)
     for q in c.points():
-        if c.mul(n, q) is None:
+        if raw.mul(n, q) is None:
             c.G = q
             return c
     raise ValueError(f"no point of order {n} on y^2 = x^3 + {b} over F_{p}")

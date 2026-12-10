@@ -16,8 +16,10 @@ nonzero key `d`,
 
 (the substitution `k ↦ k d` is a bijection of `ZMod n`).  The case `j = 0`
 is the "M₋₁" law of the log: `P ↦ Σ_k k⁻¹ χ (k · s(P))` is additive in the
-scalar, and the centroid-shift identity is the same statement written with
-indicator functions.
+scalar (formalized as `momentMinus1_rescale`).  The centroid-shift identity
+of the same wave is a *translation* reindex of the summation variable,
+formalized separately in `CosetProjection.lean`: it shares the Ω(n)
+evaluation wall but not the dilation mechanism.
 
 Consequence (made explicit in the audit): the *evaluation* of `Mⱼ` costs
 `n` oracle calls; the algebra never removes the `Ω(n)` wall.

@@ -29,7 +29,7 @@ paper/          the technical paper (audit + formalization + status tables)
 docs/           claims-inventory.md, claims-status.md, methodology.md
 python/         deterministic verification suite (exact arithmetic, sympy, numpy)
   qil/          library: ec, fp, kummer, radon, moments, curve_structure, dynamics
-  tests/        pytest suites (134 tests, all seeded, all passing)
+  tests/        pytest suites (135 tests, all seeded, all passing)
 lean/           Lean 4 + mathlib formalization of the algebraic core
   QuantumIllusions/
     ChordLaw.lean       chord law on y²=x³+b and the Shor-numerator linearization

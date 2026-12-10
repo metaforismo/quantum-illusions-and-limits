@@ -19,7 +19,7 @@ algorithm. We (i) build a complete, number-faithful inventory of every claimed
 theorem and test; (ii) classify every claim under a fixed five-tier treatment
 (proved in Lean 4 / reproduced / corrected / refuted / not reproducible);
 (iii) formalize the exact algebraic core in Lean 4 with mathlib, with no
-`sorry`; and (iv) publish a deterministic verification suite (134 seeded
+`sorry`; and (iv) publish a deterministic verification suite (135 seeded
 tests in pure Python, sympy, and numpy) reproducing the claims on secp256k1's
 CM twins and, where meaningful, on the real 256-bit curve.
 
@@ -67,7 +67,7 @@ what is true, what is imprecise, and what is false.
    rationality of `Kum(E×E)/μ₃` (Thm 3.1), the 1-bit sieve certificate
    soundness (Thm 3.2), the moment rescaling law and coset projection law
    (Thm 3.3) — all proved without `sorry`, pinned toolchain, mathlib.
-3. **Reproduction suite** (`python/`, 134 tests): EDS/Somos-4/QRT/Ward
+3. **Reproduction suite** (`python/`, 135 tests): EDS/Somos-4/QRT/Ward
    identities; the Gowers `U³` ↔ magic `M₂` bridge with conventions pinned;
    Stickelberger's criterion including the exact twist split; the six sextic
    twist orders with corrected factorizations; the amicable pair and Ω₅₁₂ on
@@ -128,6 +128,9 @@ group order `n`:
 | p | 43 | 97 | 349 | 907 | 547 | 12,409 | secp256k1 |
 |---|---|----|-----|-----|-----|--------|-----------|
 | n | 31 | 79 | 313 | 967 | 547 (anomalous) | 12,613 | 2²⁵⁶−2³²−977 |
+
+plus the log's Mersenne twin `y² = x³ + 11` over `F₁₀₉` (`n = 127`), used by
+the NAF–Simon and Schmidt batteries.
 
 All orders were re-derived by direct point counting; primality by
 deterministic Miller–Rabin (`qil.fp.is_prime`).
@@ -245,7 +248,7 @@ S_H(χ; d) = d · S_H(χ; 1)   for d ∈ H ≤ (Z/n)^×           — coset proj
 where `S_H(χ; d) = Σ_{h ∈ H} h⁻¹ χ(h·d)`. The moment law is proved in
 `Moments.lean`; the coset law and centroid identity in `CosetProjection.lean`.
 
-**Consequences, verified numerically** (`python/qil/moments.py`, 14 tests +
+**Consequences, verified numerically** (`python/qil/moments.py`, 15 tests +
 `python/qil/real_curve.py`):
 
 * Wave-17's "local Shor" formula `d ≡ M₁(Φ;G)/M₁(Φ;Q) (mod n)` is a trivial
@@ -253,7 +256,8 @@ where `S_H(χ; d) = Σ_{h ∈ H} h⁻¹ χ(h·d)`. The moment law is proved in
   `M₁` in `o(n)`.
 * Wave-18's coset law is real: on **real secp256k1**, with `|H| = 149`, the
   1-bit observable `LSB(x)·sign(y)`, and `d` chosen *inside* `H`, the ratio
-  `S_H(Q)/S_H(G)` returns `d` exactly (verified, ~2.8 s); for a generic key
+  `S_H(Q)/S_H(G)` returns `d` exactly (verified, ~2.8 s for the positive path,
+≈ 6 s including the generic-key control); for a generic key
   the ratio is a 255-bit non-`d` value. The logarithmic-factor caveat the log
   itself flags is decisive: the largest smooth subgroup of `F_n^×` has order
   `2⁶·3·149·631 ≈ 1.8·10⁷` against a 232-bit cofactor, so a generic 256-bit
@@ -370,10 +374,13 @@ volume law. Verified (numpy SVD, exact ranks):
 | 967 | 10 | 5\|5 | 31 | 31 ✓ |
 | 12,613 | 14 | 7\|7 | 99 | 99 ✓ |
 
-with midpoint entropies matching the log's numbers (n = 967: 4.2233/4.2427 vs
-"4.22/4.24"; n = 12,613: 6.0760/6.0756 vs "6.08/6.08") and linear fits
-`S ≈ 0.53·log₂ n − 1.09` reproduced from the four scales
-(`χ₂`: `0.5336·log₂n − 1.1443`, R² = 0.9991). The structural reason is exact
+with midpoint entropies matching the log's numbers at *three* scales
+(n = 127 on the log's Mersenne curve `y² = x³ + 11` over `F₁₀₉`:
+2.7675/2.6068 vs "2.77/2.61"; n = 967: 4.2233/4.2427 vs "4.22/4.24";
+n = 12,613: 6.0760/6.0756 vs "6.08/6.08") and linear fits
+`S ≈ 0.5·log₂ n − 1` reproduced from the four scales
+(`χ₂`: `0.5264·log₂n − 1.0405`, R² = 0.9970; LSB: `0.4979·log₂n − 0.7247`,
+R² = 0.9969). The structural reason is exact
 and boring — rank `= min(2^{⌊m/2⌋}, ⌈n/2^{⌈m/2⌉}⌉)` — which is precisely the
 log's point: for `n ~ 2²⁵⁶` this is full volume-law growth.
 
@@ -419,7 +426,7 @@ by symmetries unrelated to the key. The `k·d⁻¹ = +1` vanishing is a formal
 tautology — commutativity kills the expression for *any* coefficient vectors.
 The `k·d⁻¹ = −1` vanishing is forced by the reflection symmetry
 `x(P) = x(−P)`, which makes the curve sequences **palindromic**
-(`A[i] = A[−i]`), and `Tᵀ¹` acts as the identity on palindromic vectors;
+(`A[i] = A[−i]`), and `T ↦ T^{n−1}` acts as the identity on palindromic vectors;
 verified both on curve data and on independent random palindromic vectors
 (3/3 each, both twins), and *absent* for generic non-palindromic vectors
 (3/3 controls). And as a *solver* the construction bakes `d` into the
@@ -527,7 +534,7 @@ Welch–Berlekamp; Coppersmith. The audit needs no further machinery.
 
 ## 8. Reproducibility appendix
 
-* **Commands.** `make test` (≈10 s, 131 tests + 1 expected-xfail, Python 3.11+),
+* **Commands.** `make test` (≈10 s, 135 tests + 1 expected-xfail, Python 3.11+),
   `cd lean && lake exe cache get && lake build` (Lean 4.37.0-rc2 + mathlib).
 * **Seeds.** All sampling seeds are literals in the test files
   (`20261209`, `2024+M`, `7`, per-curve constants); tests are deterministic.

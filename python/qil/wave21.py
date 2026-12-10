@@ -15,8 +15,8 @@ Three claim families from the source log are re-derived exactly here.
 
         R(mask) = (1/N) * sum_{x} g(x) g(x XOR mask),   g = 1 - 2f,
 
-    whose noise floor is ``1/sqrt(N)`` (``= 1/127`` for the 14-qubit register
-    ``N = 2^14``).  ``R`` is evaluated with the fast Walsh-Hadamard transform
+    whose noise floor is ``1/sqrt(N)`` (``= 1/128`` for the 14-qubit register
+    ``N = 2^14``; the log cites ``1/127``).  ``R`` is evaluated with the fast Walsh-Hadamard transform
     via the XOR-convolution theorem (``WHT(f *_xor g) = WHT(f).WHT(g)``),
     exactly as the log's "no QFT" claim requires.
 

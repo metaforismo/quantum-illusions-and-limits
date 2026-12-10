@@ -320,3 +320,48 @@ def test_radon_swapping_terms_does_not_change_zeros():
         t2 = wave21._cyclic_conv_mod(A2, wave21._subst(A, s, n), p)
         assert np.array_equal((36 * (t1 - t2)) % p,
                               (-(36 * (t2 - t1))) % p)
+
+
+# --------------------------------------------------------------------------- #
+#  (C++) Vanishing mechanism (adversarial review round 2, B2)                 #
+# --------------------------------------------------------------------------- #
+def _W_s(A, A2, s, p, n):
+    if s % n == 0:
+        return np.zeros(n, dtype=np.int64)
+    t1 = wave21._cyclic_conv_mod(A, wave21._subst(A2, s, n), p)
+    t2 = wave21._cyclic_conv_mod(A2, wave21._subst(A, s, n), p)
+    return (36 * (t1 - t2)) % p
+
+
+def _palindromic(rng, p, n):
+    v = np.zeros(n, dtype=np.int64)
+    half = rng.integers(0, p, size=n // 2 + 1)
+    for i in range(n // 2 + 1):
+        v[i] = half[i]
+        v[(n - i) % n] = half[i]
+    return v
+
+
+def test_radon_W_vanishing_mechanism():
+    """Both W-vanishing points are structural, not arithmetic:
+
+    * s = +1: vanishes for ANY coefficient vectors (commutativity);
+    * s = -1: vanishes because Weierstrass x-sequences are palindromic
+      (x(P) = x(-P)); verified with independent random palindromic vectors;
+    * generic vectors keep only the universal s = +1 zero (controls).
+    """
+    for builder, p, n in ((curve_31, 43, 31), (curve_79, 97, 79)):
+        A, A2 = wave21.radon_vectors(builder())
+        zeros = [s for s in range(1, n) if not np.any(_W_s(A, A2, s, p, n))]
+        assert zeros == [1, n - 1]
+        rng = np.random.default_rng(20261210)
+        for _ in range(3):
+            Ar = rng.integers(0, p, size=n).astype(np.int64)
+            A2r = rng.integers(0, p, size=n).astype(np.int64)
+            zr = [s for s in range(1, n) if not np.any(_W_s(Ar, A2r, s, p, n))]
+            assert zr == [1], "generic data must not vanish at s = -1"
+        for _ in range(3):
+            Ap = _palindromic(rng, p, n)
+            A2p = _palindromic(rng, p, n)
+            zp = [s for s in range(1, n) if not np.any(_W_s(Ap, A2p, s, p, n))]
+            assert zp == [1, n - 1], "palindromic data must vanish at s = -1"

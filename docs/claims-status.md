@@ -169,6 +169,16 @@ pre-selected class / circular construction" kind.
   homomorphism→isomorphism wording (F9); stray `Probe.lean` removed (F10);
   non-vacuity guard in the sieve test (F12); `momentMinus1_rescale` added as a
   Lean theorem (Q3 suggestion).
+* `docs/review-glm-round2.md` — frozen-tree adversarial pass. **VERDICT:
+  agree** (no blockers/majors): all F1–F12 confirmed landed; WHT/substitution
+  semantics, Ω₅₁₂, Parseval, bounds and all survivor/entropy tables
+  re-derived at an independent codepath. Advisories fixed afterwards: stale
+  test counts; a seeded test for the Radon-W vanishing mechanism (B2);
+  wave21 noise-floor comment (1/128); the Schmidt n=127 twin switched to the
+  log's actual Mersenne curve (`p = 109, b = 11`), which now reproduces the
+  log's n=127 entropies 2.77/2.61 exactly; `build_twin`'s order check fixed
+  (was vacuous — scalar reduction modulo n); Lean docstring wording.
+
 * DeepSeek worker re-verification (fresh seeds, scratch script, read-only):
   confirmed the Radon-`W` zero pattern `{±1}`, the nnz histogram
   (2 zeros, 8 × 72, 68 × 78), and supplied the mechanism sharpening that the

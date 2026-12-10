@@ -53,7 +53,7 @@ def twins():
 
 @pytest.fixture(scope="module")
 def schmidt_twins():
-    return {n: build_twin(p, n) for p, n in SCHMIDT_TWINS}
+    return {n: build_twin(p, n, b) for p, n, b in SCHMIDT_TWINS}
 
 
 # ---------------------------------------------------------------------- #
@@ -177,6 +177,8 @@ def test_m2_bridge_identity(twins):
 # ---------------------------------------------------------------------- #
 LOG_RANKS = {31: 4, 127: 8, 967: 31, 12613: 99}
 LOG_SMID = {
+    (127, "chi2"): 2.77,
+    (127, "lsb"): 2.61,
     (967, "chi2"): 4.22,
     (967, "lsb"): 4.24,
     (12613, "chi2"): 6.08,
