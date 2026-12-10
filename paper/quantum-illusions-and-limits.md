@@ -475,7 +475,7 @@ genuinely pretty exact identities.
 | C5 | 16 | `C(79) = 600` | **T4** | true ordered count `486,798` (unordered 243,399); log's number is wrong |
 | C6 | 17 | Sextic-twist factorizations ("largest 253/188/180/233 bit", `n+1`) | T3 | missing factors `20412485227`; `12977017·383229727`; `10833080827·5290657`; `509879`; several "largest" parts composite |
 | C7 | 19/20 | "`√−3` is the primitive cube root" | T3 | `β = (√−3 − 1)/2`; with this fix all CM-exchange claims verify on real secp256k1 |
-| C8 | 20 | Interleaved-LSB MPS savings `(1−1/e)` as genuine | T3 | padding artifact; vanishes on `n = 2^m − 1` (the log corrects itself in Wave 20 — our tests confirm both sides) |
+| C8 | 20 | Interleaved-LSB MPS savings `(1−1/e)` as genuine | T5 | not independently rerun; the log's own Wave-20 Mersenne self-correction and our rank formula `min(2^{⌊m/2⌋}, …)` (T2) support the "no ordering shortcut" reading |
 | C9 | 21/22 | Zeta-cocycle cobord identities (`Z(n−1;P)`, `Zπ`) | **T5** | definition not pinned by the text; two natural readings (`Σ λ(jP,P)`, `Σ λ(jP,(j+1)P)`) both fail the stated cobord law (0/12 each) |
 | C10 | 14/15 | "Entropia–Deligne / Magic–Deligne theorems" | T5-narrative | the derivations are elementary *given* the `|A| ≤ 4√p/n` input; the input is Weil-II heuristics we could only spot-check on twins (`< 4`, verified) |
 | C11 | 16.3 | algebraic Radon `W(T,T^{k·d})`; "min nnz = 78/79" | T3 | exponent must be read `k·d⁻¹` (literal reading vanishes at `{±d⁻¹}`); min nonzero nnz = **72**; the construction presumes `d` (circular as a solver) |

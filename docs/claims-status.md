@@ -34,8 +34,8 @@ both. The raw claims (with the log's own numbers) are in
 | W13.2 (twist split) | p=12409: 6204 vs 6203 points | **T2** | aggregate over 6 twists `(37224, 6, 37218)`; sixths = log's split |
 | W13.2 (cycle multiplier law) | `∏ f'₋₃(ηᵢ) ≡ (2β+1)^L / ±β^a` along cycles | **T5** | depends on the under-specified `f₋₃` normalization; the *family* `η ↦ x³/(x³+28)` and its CM action are touched by W13.2-criterion tests |
 | W13.3 (Welch–Berlekamp) | decoder ratio recovers `α·d² mod p` for small-norm keys | **T5** | requires reconstructing the WG code construction; the underlying degree/expansion claims are not independently checkable from the text |
-| W13.4 (Alon–Roichman non-expansion) | commuting-generator Schreier graph not an expander | **T2** (qualitative) | eigenvalues/diameter reproduced on twins (curvature: `|λ₂|→4`); precise constants not restated by the log |
-| W13 Tests 1–5 | live numbers | partially **T2** (Test 1 tables via `test_radon.py`; Test 2 via `test_curve_structure.py`); rest **T5** |
+| W13.4 (Alon–Roichman non-expansion) | commuting-generator Schreier graph not an expander | **T5** | the graph construction (`f_{−3}, f_2` as fixed non-parameter maps) is not pinned down precisely enough to rebuild; the non-expansion *mechanism* (abelian effective action) is standard |
+| W13 Tests 1–5 | live numbers | partially **T2** (Test 1 tables via `test_radon.py`; the Stickelberger parts of Test 2 via `test_curve_structure.py`); rest **T5** |
 
 ## Wave 14 — Magic–Deligne & non-abelian expander
 
@@ -43,7 +43,7 @@ both. The raw claims (with the log's own numbers) are in
 |------|-------|--------|----------|
 | W14.1 | Clifford invariance of magic; USp(4) wall `|A| ≤ 4√p/n` | **T5-narrative + T2-spotcheck** | bound verified `< 4` on twins (`tests/test_spectral_bound.py`); the invariance argument is standard |
 | W14.2 | `M₂ ≥ log₂ n − log₂(1+16p/n)`, `M ≥ ½log₂ n − 2`; 256-bit consequence | **T2-derivation** | elementary from the bound + Parseval; exact general Parseval identity pinned in `test_spectral_bound.py` (the log's `Σ|A|²=n` assumes a zero-free oracle) |
-| W14 Test 1 (magic scaling) | `M₂ ≈ 0.95 log₂n − O(1)` saturating | **T2** | `qil/dynamics.py` + `tests/test_dynamics.py` (Gowers↔M₂ identity to 5e−17; both oracles) |
+| W14 Test 1 (magic scaling) | `M₂ ≈ 0.95 log₂n − O(1)` saturating | **T2 (bridge) / T5 (scaling tables)** | `test_dynamics.py` proves the Gowers↔M₂ bridge identity to 5e−17 for both oracles at n=31,79; the log's 4-scale fitted tables are not rerun |
 | W14 Test 2 (2D phase space) | `max |W|·n^1.5 < 3.874` etc. | **T5** | discrete Wigner conventions of the log not pinned down |
 | W14 Test 3 (affine non-abelian graph) | diameter collapses `48→10`, gap stays | **T5** | graph construction heuristic ("T_G + Hesse maps"); not reconstructible exactly |
 | W14 Test 4 (Koopman EDMD) | no unit-circle eigenvalues | **T5** | EDMD dictionary/parameters not fully specified |
@@ -75,8 +75,8 @@ both. The raw claims (with the log's own numbers) are in
 | Item | Claim | Status | Evidence |
 |------|-------|--------|----------|
 | W17.1 (local Shor) | `d^j ≡ M_j(Φ;G)/M_j(Φ;Q) (mod n)` in the jet ring | **T1 + T2** | the formula is the moment law: `Moments.lean` (`moment_rescale`); twins verified in `test_moments.py`. Its `O(log p)` evaluation on anomalous curves (the `⌊md⁻¹/n⌋` carry analysis) is **T5** |
-| W17.1 (μ₃ selection rule) | `M_j(y) ≡ 0 (mod n)` unless `3 | j` | **T2** | follows from the `μ₃` action; consistent with coset/moment checks |
-| W17.2 (Stange 2D net) | closed form `W(a,b) ≡ ψ_{a+db}(G)·ψ_d(G)^{ab−b}·ψ_{d+1}(G)^{−ab}`; 2D multipliers `β₁=b(G), β₃=b(Q), β₂² ≡ b(G+Q)/(b(G)b(Q))` | **T2** | `test_dynamics.py` (div-polynomial machinery) — exact where tested |
+| W17.1 (μ₃ selection rule) | `M_j(y) ≡ 0 (mod n)` unless `3 | j` | **T2** | `test_reciprocity.py`: `M₁(y) = M₂(y) = 0`, `M₃(y) = −1 ≠ 0` on twins (43,31) and (97,79); mechanism is the `μ₃` index action |
+| W17.2 (Stange 2D net) | closed form `W(a,b) ≡ ψ_{a+db}(G)·ψ_d(G)^{ab−b}·ψ_{d+1}(G)^{−ab}`; 2D multipliers `β₁=b(G), β₃=b(Q), β₂² ≡ b(G+Q)/(b(G)b(Q))` | **T5** | the net is adjacent to the verified Ward/Somos machinery, but the log's exact closed form and multiplier identity were not independently reconstructed |
 | W17 Test 2 (Smart–Semaev jets) | live anomalous numbers (547, `211`, …) | **T5** | `p`-adic lift pipeline not reconstructed |
 | W17 Tests 3–5 | Xedni on function fields; sextic twists; Pollard–Strassen algebraic solver | twists: **T2 with corrections** (see Wave 17 twist table below); others **T5** |
 
@@ -103,12 +103,12 @@ missing factors (see §5-C6 of the paper; `tests/test_curve_structure.py`).
 | Item | Claim | Status | Evidence |
 |------|-------|--------|----------|
 | W19.1 (amicable pair) | `#E(F_p) = n`, `#E(F_n) = p`; `t_p+t_n = 2`; CM exchange | **T2 with correction** | `(907,967)` exact (`test_curve_structure.py`); real curve `[p]P=O` 3/3; correction: primitive cube root is `(√−3−1)/2`, not `√−3` (all exchange claims then verify 5/5) |
-| W19.1 (reciprocity) | `(p/n) = (n/p) = +1`; cubic residues; `v₂(m) = 5` | **T2-partial** | quadratic reciprocity computable; the `v₂(ord_n(p)) = 5` claim consistent with `test_curve_structure.py` timings/order computations |
+| W19.1 (reciprocity) | `(p/n) = (n/p) = +1`; cubic residues; `v₂(m) = 5`, `3 ∤ m` | **T2** | `test_reciprocity.py`: all four Legendre/power conditions verified on real secp256k1, and `v₂(ord_n(p)) = 5`, `3 ∤ ord_n(p)` pinned exactly |
 | W19.2 (polar conic) | `[−d/2]G` as the second intersection | **T5** | Fermat–Hesse model of the log not reconstructible exactly |
 | W19.2 (8-point Cayley–Bacharach) | linear-time 9th point | **T5** | pipeline not reconstructed |
-| W19.3 (Artin–Wedderburn `μ₆`) | immersion degree `m₆ = m/gcd(m,6)` | **T2-partial** | consistent with Frobenius-orbit rank computations on twins; not restated exactly by us |
+| W19.3 (Artin–Wedderburn `μ₆`) | immersion degree `m₆ = m/gcd(m,6)` | **T5** | algebraically standard once the `μ₆` action is fixed; the log's Frobenius-orbit rank computations on twins were not reconstructed |
 | W19 Test 2 (Cheon) | 115.95 / 114.72 bits via smooth `r∓` | **T2 (arithmetic)** | `test_real_curve.py::test_cheon_profile_matches_log`; caveat: auxiliary oracle `[d^r]G` is CDH-hard |
-| W19 Test 4 (10/14-qubit cuts) | entropy ~1.39/0.84/0.51/1.40 b | **T2-adjacent** | single-register spectra in `test_dynamics.py`; 2-register captured-state tables not reconstructed |
+| W19 Test 4 (10/14-qubit cuts) | entropy ~1.39/0.84/0.51/1.40 b | **T5** | 2-register captured-state tables not reconstructed; the single-register spectra they feed are covered separately (T2, `test_dynamics.py`) |
 
 ## Wave 20 — Ω₅₁₂, Mersenne-127, Kitaev register
 
@@ -117,7 +117,7 @@ missing factors (see §5-C6 of the paper; `tests/test_curve_structure.py`).
 | W20.1 (Ω₅₁₂) | `Ω = CRT(β,λ)`, `Ω²+Ω+1 ≡ 0 (mod pn)`; geometric = scalar action; mixed torsion kills exactly one factor | **T2** | `test_real_curve.py` (`omega512_crt_check`: 5/5 geometric==scalar, role exchange 3/3) |
 | W20.1 (Double-Hensel obstruction) | amicable pair cannot emulate Smart–Semaev | **T5** | `p²n²` lift pipeline not reconstructed |
 | W20.2 (Kitaev 1-register) | `|Ψ_{k=1}⟩` reduces `b` to 1 qubit; rank doubles 1→…→127 | **T2** | `test_wave21.py`: ranks exactly `[1,2,4,8,16,32,64,127]` (n=127) and `[1,2,4,8,16,31]` (n=31), i.e. `min(2^k, n)`; unit-amplitude support convention (with `χ₂` amplitudes the ranks differ — documented) |
-| W20 Tests 1–3 (Mersenne exhaustive, TTN/PEPS) | rank tables saturate | **T2-partial** | brute-force bipartitions at n=31/127 consistent; full TTN/PEPS sweeps not rerun |
+| W20 Tests 1–3 (Mersenne exhaustive, TTN/PEPS) | rank tables saturate | **T5** | not rerun: the exhaustive-bipartition and TTN/PEPS sweeps were not reconstructed; the related Kitaev rank-doubling is verified separately (T2) |
 
 ## Wave 21 — Spinors, NAF–Simon, Zeta cocycle, 1-qubit Parker–Plenio
 
@@ -146,10 +146,10 @@ missing factors (see §5-C6 of the paper; `tests/test_curve_structure.py`).
 | Tier | Count | Notes |
 |------|-------|-------|
 | T1 (Lean) | 5 theorem families | chord/Kummer; sieve certificate; moment law (+`M₋₁` corollary); coset law; centroid shift |
-| T2 (reproduced) | ~28 items | incl. 8 on real secp256k1 or its twin-relevant structure |
+| T2 (reproduced) | ~26 items | incl. 8 on real secp256k1 or its twin-relevant structure, plus the reciprocity/immersion-degree facts |
 | T3 (corrected) | 12 items | C1–C12 in the paper's register |
 | T4 (refuted) | 4 items | `C(79)=600`; 0/1-bit energy identity; the "fixed coset value" reading of the outside-H ratio (falsified in review round 1); the "78/79 minimum nnz" reading |
-| T5 (not reproducible) | ~21 items | pipeline-specific numerics, Zeta cocycle, `p`-adic objects |
+| T5 (not reproducible) | ~25 items | pipeline-specific numerics, Zeta cocycle, `p`-adic objects, ordering/TTN sweeps, Stange net |
 
 The distribution is the paper's point: **every claim with a closed algebraic
 statement verified; every claim requiring the log's bespoke pipeline left at
